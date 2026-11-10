@@ -1,0 +1,13 @@
+{
+  "name": "vibe-code-docs",
+  "version": "1.0.0",
+  "description": "Turn any vibe-coded app into a complete project guide (Markdown + PDF): plain-English overview, architecture, HLD, LLD, Mermaid flowcharts and sequence diagrams, ERD, API reference, setup guide and a security/health report.",
+  "author": {
+    "name": "YOUR_NAME",
+    "url": "https://github.com/YOUR_GITHUB_USERNAME"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/vibe-code-docs",
+  "repository": "https://github.com/YOUR_GITHUB_USERNAME/vibe-code-docs",
+  "license": "MIT",
+  "keywords": ["documentation", "architecture", "hld", "lld", "mermaid", "pdf", "vibe-coding", "onboarding"]
+}
