@@ -1,0 +1,21 @@
+{
+  "name": "vibe-code-docs",
+  "owner": {
+    "name": "Karthikeyan J",
+    "url": "https://github.com/Karthikeyan-2001"
+  },
+  "metadata": {
+    "description": "Turn any vibe-coded app into a complete, plain-English project guide: architecture, HLD, LLD, flowcharts, data model, API reference and a security health report, in Markdown and PDF.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "vibe-code-docs",
+      "source": "./plugins/vibe-code-docs",
+      "description": "Reverse-engineers a codebase you don't understand into a Markdown + PDF project guide with architecture, HLD, LLD, Mermaid diagrams, API reference, data model and a health report.",
+      "version": "1.0.0",
+      "category": "documentation",
+      "keywords": ["documentation", "architecture", "hld", "lld", "mermaid", "pdf", "vibe-coding", "onboarding", "code-explainer", "security-review"]
+    }
+  ]
+}
