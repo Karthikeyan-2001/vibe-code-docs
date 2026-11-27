@@ -1,0 +1,6 @@
+flowchart LR
+  student(["Student"]) -->|"Signs in, pastes notes, studies"| app("StudyBuddy AI web app")
+  app -->|"Login, profiles, decks, cards"| supa[("Supabase")]
+  app -->|"Turn notes into flashcards"| openai{{"OpenAI gpt-4o-mini"}}
+  app -->|"Pro subscription checkout"| stripe{{"Stripe"}}
+  stripe -->|"Webhook: checkout completed"| app

@@ -1,0 +1,7 @@
+flowchart LR
+  dev(["Developer"]) -->|"npm run dev"| local("localhost:3000")
+  dev -->|"npm run build, npm start"| host["Node host (not configured in repo)"]
+  host --> supa[("Supabase project")]
+  host --> openai{{"OpenAI API"}}
+  host --> stripe{{"Stripe"}}
+  stripe -->|"Webhook to /api/webhooks/stripe"| host

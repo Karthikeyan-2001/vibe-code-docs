@@ -1,0 +1,16 @@
+sequenceDiagram
+  autonumber
+  actor U as Student
+  participant F as GenerateForm.tsx
+  participant API as POST /api/generate
+  participant AI as OpenAI
+  participant DB as Supabase via admin client
+  U->>F: Types title, pastes notes, clicks Generate
+  F->>F: supabase.auth.getUser() to read user id
+  F->>API: JSON notes, title, userId
+  API->>AI: chat.completions gpt-4o-mini, JSON mode
+  AI-->>API: cards array
+  API->>DB: insert deck with user_id from request body
+  API->>DB: insert cards with deck_id
+  API-->>F: deckId
+  F-->>U: Navigates to /decks/deckId

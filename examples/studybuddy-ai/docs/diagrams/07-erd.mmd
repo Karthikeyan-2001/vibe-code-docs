@@ -1,0 +1,22 @@
+erDiagram
+  AUTH_USERS ||--|| PROFILES : "has one"
+  PROFILES ||--o{ DECKS : owns
+  DECKS ||--o{ CARDS : contains
+  PROFILES {
+    uuid id PK
+    string plan "free or pro"
+    boolean is_admin
+    timestamp created_at
+  }
+  DECKS {
+    uuid id PK
+    uuid user_id FK
+    string title
+    timestamp created_at
+  }
+  CARDS {
+    uuid id PK
+    uuid deck_id FK
+    string front
+    string back
+  }

@@ -1,0 +1,4 @@
+stateDiagram-v2
+  [*] --> free: signup trigger creates profile
+  free --> pro: Stripe webhook checkout.session.completed
+  pro --> pro: no downgrade logic in code

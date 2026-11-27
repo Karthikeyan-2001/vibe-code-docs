@@ -1,0 +1,11 @@
+flowchart TD
+  landing("Landing page /") -->|"Get started free"| signedIn{"Signed in?"}
+  landing -->|"Pricing"| pricing("Pricing /pricing")
+  signedIn -->|"No"| login("Sign in or sign up /login")
+  login --> dash("Your decks /dashboard")
+  signedIn -->|"Yes"| dash
+  dash -->|"Paste notes, Generate flashcards"| deck("Study a deck /decks/[id]")
+  dash -->|"Click a deck"| deck
+  deck -->|"Click card"| flip("Card flips to show answer")
+  pricing -->|"Upgrade to Pro"| stripe{{"Stripe Checkout"}}
+  stripe -->|"Paid"| dash

@@ -1,0 +1,18 @@
+sequenceDiagram
+  autonumber
+  actor U as Student
+  participant B as Browser
+  participant MW as middleware.ts
+  participant P as app/dashboard/page.tsx
+  participant DB as Supabase Postgres
+  U->>B: Opens /dashboard
+  B->>MW: GET /dashboard with session cookie
+  MW->>DB: supabase.auth.getUser()
+  alt no session
+    MW-->>B: Redirect to /login
+  else signed in
+    MW->>P: Continue
+    P->>DB: select profile and decks (RLS limits to own rows)
+    DB-->>P: rows
+    P-->>B: Rendered HTML
+  end

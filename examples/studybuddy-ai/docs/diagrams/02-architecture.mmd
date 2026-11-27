@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph browser["Browser"]
+    pages("Pages: /, /login, /pricing")
+    clientComps("Client components: GenerateForm, Flashcard, AdminStats")
+    browserClient["lib/supabase/client.ts (anon key)"]
+  end
+  subgraph server["Next.js server (Node)"]
+    mw["middleware.ts (guards /dashboard, /decks)"]
+    rsc["Server pages: /dashboard, /decks/[id]"]
+    apiGen["POST /api/generate"]
+    apiCheckout["POST /api/checkout"]
+    apiHook["POST /api/webhooks/stripe"]
+    adminClient["lib/supabase/admin.ts (service-role key)"]
+  end
+  subgraph supabase["Supabase"]
+    auth["Auth (email + password)"]
+    db[("Postgres: profiles, decks, cards")]
+  end
+  openai{{"OpenAI"}}
+  stripe{{"Stripe"}}
+  pages --> browserClient --> auth
+  mw --> rsc --> db
+  clientComps -->|"fetch"| apiGen
+  pages -->|"fetch"| apiCheckout
+  apiGen --> openai
+  apiGen --> adminClient
+  apiHook --> adminClient
+  adminClient --> db
+  apiCheckout --> stripe
+  stripe --> apiHook
+  clientComps -.->|"AdminStats imports admin client"| adminClient

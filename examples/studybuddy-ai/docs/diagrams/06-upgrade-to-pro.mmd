@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  actor U as Student
+  participant P as app/pricing/page.tsx
+  participant C as POST /api/checkout
+  participant S as Stripe
+  participant W as POST /api/webhooks/stripe
+  participant DB as profiles table
+  U->>P: Clicks Upgrade to Pro
+  P->>C: fetch POST
+  C->>C: Check session, 401 if not signed in
+  C->>S: checkout.sessions.create with client_reference_id
+  S-->>C: Checkout URL
+  C-->>P: url
+  P->>S: Redirect to Stripe Checkout
+  U->>S: Pays
+  S->>W: checkout.session.completed event
+  W->>DB: update plan to pro for client_reference_id
+  S-->>U: Redirect to /dashboard?upgraded=1
